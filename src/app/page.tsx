@@ -1192,6 +1192,20 @@ export default function Page() {
               </div>
             </div>
 
+            {/* Main call to action: buy on dcaspx.com */}
+            <div className="w-full max-w-[450px] mx-auto mt-4 flex flex-col items-center gap-2">
+              <a
+                href="https://www.dcaspx.com/?utm_source=flipthestockmarket&utm_medium=cta&utm_campaign=hero"
+                className="w-full rounded-xl bg-[#FFD700] hover:bg-[#FFC400] text-[#131827] text-xl font-bold p-4 flex items-center justify-center gap-3 transition-colors duration-200"
+              >
+                <img src="/spx6900.png" alt="" className="h-8 w-8" />
+                Buy SPX6900 on dcaspx.com
+              </a>
+              <p className="text-sm text-white/80 text-center">
+                Email sign-in. No seed phrase. Gas covered. Buy with USDC on Base in one tap.
+              </p>
+            </div>
+
             {/* Post to X Button - Use updated readiness check */}
             <button
               onClick={handleShareToX}
@@ -1249,6 +1263,7 @@ export default function Page() {
                   <div className="flex w-full max-w-[400px]">
                     <input
                       type="number"
+                       aria-label="Amount of SPX6900"
                        placeholder="Amount (SPX)"
                       className="w-full px-4 py-3 rounded-l-lg bg-[#131827] text-white placeholder-white/50 border border-white/10 focus:outline-none focus:border-white/30 text-lg"
                       onChange={(e) => {
@@ -1282,26 +1297,43 @@ export default function Page() {
             {/* Swap Section - reduce bottom margin */}
             <div className="w-full max-w-4xl mx-auto items-center justify-center rounded-xl bg-transparent mt-4 mb-4">
               <div className="flex flex-col items-center w-full">
-                <h1 className="text-5xl font-bold text-center text-white mb-6">
+                <h2 id="buy" className="text-5xl font-bold text-center text-white mb-6 scroll-mt-4">
                   Buy SPX6900
-                </h1>
+                </h2>
                   <div className="w-full bg-[#1B2236] bg-opacity-70 backdrop-blur-md rounded-xl shadow-md px-8 py-8 mb-4">
                     {/* Recommended heading */}
                     <h3 className="text-xl font-bold text-white mb-4">Recommended</h3>
                     
-                    {/* DCASPX.COM Link */}
-                    <a 
-                      href="https://dcaspx.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full bg-[#1B2236]/70 hover:bg-[#1B2236]/90 text-white rounded-xl p-4 mb-6 flex items-center justify-center gap-3 transition-all duration-200 cursor-pointer"
-                    >
-                      <img src="/spx6900.png" alt="SPX6900" className="h-8" />
-                      <div className="flex flex-col items-center justify-center">
-                        <span className="text-lg font-medium">DCASPX.COM</span>
-                        <p className="text-sm opacity-75 text-center">(DCA Strategy)</p>
+                    {/* dcaspx.com: the featured way to buy */}
+                    <div className="w-full rounded-xl border border-[#FFD700]/50 bg-[#131827] p-5 mb-6">
+                      <div className="flex items-center gap-3 mb-3">
+                        <img src="/spx6900.png" alt="" className="h-10 w-10" />
+                        <div>
+                          <div className="text-xl font-bold text-white">dcaspx.com</div>
+                          <p className="text-sm text-white/80">Buy a little SPX6900 at a time, with reminders, without setting up a crypto wallet.</p>
+                        </div>
                       </div>
-                    </a>
+                      <ul className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm text-white/90 mb-4">
+                        <li className="rounded-lg bg-white/5 px-3 py-2">Sign in with your email</li>
+                        <li className="rounded-lg bg-white/5 px-3 py-2">No seed phrase, gas covered</li>
+                        <li className="rounded-lg bg-white/5 px-3 py-2">You hold your own SPX6900</li>
+                      </ul>
+                      <a
+                        href="https://www.dcaspx.com/?utm_source=flipthestockmarket&utm_medium=cta&utm_campaign=buy_section"
+                        className="w-full rounded-xl bg-[#FFD700] hover:bg-[#FFC400] text-[#131827] text-lg font-bold p-4 flex items-center justify-center transition-colors duration-200"
+                      >
+                        Start on dcaspx.com
+                      </a>
+                      <p className="mt-3 text-sm text-white/80 text-center">
+                        New to buying crypto?{' '}
+                        <a
+                          href="https://www.dcaspx.com/buy-spx6900?utm_source=flipthestockmarket&utm_medium=cta&utm_campaign=guide"
+                          className="underline text-white"
+                        >
+                          Read how it works
+                        </a>
+                      </p>
+                    </div>
 
                     {/* Centralized Exchanges */}
                     <h3 className="text-xl font-bold text-white mb-4">Centralized Exchanges</h3>
@@ -1402,9 +1434,9 @@ export default function Page() {
             {/* New message - directly after swap section without spacer */}
             <div className="w-full flex flex-col gap-4">
               {/* join the fam text */}
-              <h1 className="text-5xl font-bold text-center text-white mb-4">
+              <h2 className="text-5xl font-bold text-center text-white mb-4">
                 join the fam
-              </h1>
+              </h2>
 
               {/* FAM COUNT Box */}
               <div className="text-white bg-[#1B2236] bg-opacity-70 rounded-xl p-4 backdrop-blur-md">
