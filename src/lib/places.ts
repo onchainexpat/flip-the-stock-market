@@ -86,7 +86,7 @@ export const PLACES: readonly Place[] = [
     url: dcaspxUrl('chart'),
     cta: 'Start on dcaspx.com',
     network: 'Base',
-    ratings: { noWallet: 2, noId: 1, card: 2, us: 1, custody: 2, noGas: 2 },
+    ratings: { noWallet: 2, noId: 1, card: 2, us: 2, custody: 2, noGas: 2 },
     misfit: { large: 'Buys $6.90 per tap' },
     need: ['An email address', 'USDC on Base, or a debit card to add some'],
     steps: [
@@ -101,7 +101,6 @@ export const PLACES: readonly Place[] = [
     skip: 'One large purchase. Each tap buys $6.90, and a low-fee exchange costs less on a big order.',
     notes: {
       noId: 'No ID to sign in or to buy with USDC. Card funding runs through Coinbase, which may ask for it.',
-      us: 'dcaspx.com sets no country limit of its own. Card funding depends on what Coinbase offers where you live.',
       custody:
         'The wallet is yours. You can export its private key from the account page.',
     },

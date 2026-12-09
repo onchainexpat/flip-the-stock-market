@@ -42,4 +42,4 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Unresolved
 
-- Whether dcaspx.com is open to every US state (the chart marks it open).
+- None. dcaspx.com is open in every US state (owner, 8 Dec 2026).
