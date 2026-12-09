@@ -69,7 +69,7 @@ export default async function Home() {
           target="_blank"
           rel="noreferrer noopener"
         >
-          Our pick, and we built it: start on dcaspx.com
+          Start on dcaspx.com. We built it.
         </a>
       </Cover>
 

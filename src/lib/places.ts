@@ -82,7 +82,7 @@ export const PLACES: readonly Place[] = [
     name: 'dcaspx.com',
     kind: 'app',
     kindLabel: 'App on Base',
-    sub: 'Email sign-in, gas covered, on Base. We built it.',
+    sub: 'Email sign-in, gas covered. We built it.',
     url: dcaspxUrl('chart'),
     cta: 'Start on dcaspx.com',
     network: 'Base',
@@ -101,6 +101,7 @@ export const PLACES: readonly Place[] = [
     skip: 'One large purchase. Each tap buys $6.90, and a low-fee exchange costs less on a big order.',
     notes: {
       noId: 'No ID to sign in or to buy with USDC. Card funding runs through Coinbase, which may ask for it.',
+      us: 'dcaspx.com sets no country limit of its own. Card funding depends on what Coinbase offers where you live.',
       custody:
         'The wallet is yours. You can export its private key from the account page.',
     },
