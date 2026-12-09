@@ -82,11 +82,11 @@ export const PLACES: readonly Place[] = [
     name: 'dcaspx.com',
     kind: 'app',
     kindLabel: 'App on Base',
-    sub: 'Email sign-in, gas covered, on Base',
+    sub: 'Email sign-in, gas covered, on Base. We built it.',
     url: dcaspxUrl('chart'),
     cta: 'Start on dcaspx.com',
     network: 'Base',
-    ratings: { noWallet: 2, noId: 1, card: 2, us: 2, custody: 2, noGas: 2 },
+    ratings: { noWallet: 2, noId: 1, card: 2, us: 1, custody: 2, noGas: 2 },
     misfit: { large: 'Buys $6.90 per tap' },
     need: ['An email address', 'USDC on Base, or a debit card to add some'],
     steps: [

@@ -66,9 +66,6 @@ export default function PlacePage({ params }: { params: { slug: string } }) {
         }}
       />
       <header className="page-head">
-        <nav aria-label="Breadcrumb" className="crumb">
-          <Link href="/">Where to buy SPX6900</Link>
-        </nav>
         <h1>How to buy SPX6900 {on(p.name)}</h1>
         <p className="deck">
           {p.kindLabel}. {p.suits}

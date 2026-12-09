@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T19:30:00Z",
+  "title": "Design System: Flip the stock market",
+  "extensions": {
+    "colorMeta": {
+      "yellow": {
+        "role": "primary",
+        "displayName": "Cover Yellow",
+        "canonical": "oklch(88.5% 0.181 95)",
+        "tonalRamp": [
+          "oklch(15% 0.061 95)",
+          "oklch(27% 0.114 95)",
+          "oklch(39% 0.152 95)",
+          "oklch(51% 0.174 95)",
+          "oklch(63% 0.180 95)",
+          "oklch(75% 0.171 95)",
+          "oklch(86% 0.149 95)",
+          "oklch(95% 0.122 95)"
+        ]
+      },
+      "red": {
+        "role": "secondary",
+        "displayName": "Ratings Red",
+        "canonical": "oklch(55.9% 0.225 24)",
+        "tonalRamp": [
+          "oklch(15% 0.076 24)",
+          "oklch(27% 0.142 24)",
+          "oklch(39% 0.189 24)",
+          "oklch(51% 0.217 24)",
+          "oklch(63% 0.225 24)",
+          "oklch(75% 0.213 24)",
+          "oklch(86% 0.186 24)",
+          "oklch(95% 0.151 24)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(17.8% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(63% 0.000 90)",
+          "oklch(75% 0.000 90)",
+          "oklch(86% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "oklch(34.7% 0.012 100)",
+        "tonalRamp": [
+          "oklch(15% 0.004 100)",
+          "oklch(27% 0.008 100)",
+          "oklch(39% 0.010 100)",
+          "oklch(51% 0.011 100)",
+          "oklch(63% 0.012 100)",
+          "oklch(75% 0.011 100)",
+          "oklch(86% 0.010 100)",
+          "oklch(95% 0.008 100)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(98.7% 0.004 106)",
+        "tonalRamp": [
+          "oklch(15% 0.001 106)",
+          "oklch(27% 0.002 106)",
+          "oklch(39% 0.003 106)",
+          "oklch(51% 0.004 106)",
+          "oklch(63% 0.004 106)",
+          "oklch(75% 0.004 106)",
+          "oklch(86% 0.003 106)",
+          "oklch(95% 0.003 106)"
+        ]
+      },
+      "yellow-tint": {
+        "role": "neutral",
+        "displayName": "Pick Tint",
+        "canonical": "oklch(95.8% 0.086 99)",
+        "tonalRamp": [
+          "oklch(15% 0.029 99)",
+          "oklch(27% 0.054 99)",
+          "oklch(39% 0.072 99)",
+          "oklch(51% 0.083 99)",
+          "oklch(63% 0.086 99)",
+          "oklch(75% 0.081 99)",
+          "oklch(86% 0.071 99)",
+          "oklch(95% 0.058 99)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(63% 0.000 90)",
+          "oklch(75% 0.000 90)",
+          "oklch(86% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "on-ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Paper on Ink",
+        "canonical": "oklch(87.1% 0.023 99)",
+        "tonalRamp": [
+          "oklch(15% 0.008 99)",
+          "oklch(27% 0.015 99)",
+          "oklch(39% 0.019 99)",
+          "oklch(51% 0.022 99)",
+          "oklch(63% 0.023 99)",
+          "oklch(75% 0.022 99)",
+          "oklch(86% 0.019 99)",
+          "oklch(95% 0.016 99)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home cover headline, one per page."
+      },
+      "display-inner": {
+        "displayName": "Display, inner page",
+        "purpose": "The headline of an inner page head, at most 13em wide."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per band."
+      },
+      "section-head": {
+        "displayName": "Section head",
+        "purpose": "Headings inside long-form inner pages and the other-places list."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "A place's name in a chart row."
+      },
+      "item-title": {
+        "displayName": "Item title",
+        "purpose": "Step headings and names in ruled lists."
+      },
+      "deck": {
+        "displayName": "Deck",
+        "purpose": "The serif sentence under a cover or band headline."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Serif explanations: step text, answers, long-form paragraphs."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Soft serif line under a name, chart notes, footer text."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Nav links, checkbox labels and buttons, weight 600 to 900."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase title of a box or footer column."
+      },
+      "column-head": {
+        "displayName": "Column head",
+        "purpose": "Uppercase chart column heads and the pick flag."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Large tabular numbers: calculator result, verdict figures."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tick-gap",
+        "value": "inset 0 0 0 3px var(--paper)",
+        "purpose": "Paper ring inside a ticked checkbox. A drawing device, not elevation. The system has no drop shadows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve, for color changes and the chart re-sort."
+      },
+      {
+        "name": "state",
+        "value": "0.18s",
+        "purpose": "Background and text color change on buttons and checkboxes."
+      },
+      {
+        "name": "row-slide",
+        "value": "420ms",
+        "purpose": "Chart rows slide from their old place to the new one when a fit box is ticked. Skipped under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "900px"
+      },
+      {
+        "name": "chart-blocks",
+        "value": "820px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default action on a chart row or list. Inverts to ink with yellow text on hover.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Go to Kraken</a>",
+      "css": ".ds-btn { display: inline-block; border: 3px solid var(--ink, #111111); background: transparent; color: var(--ink, #111111); font-family: var(--sans, 'Libre Franklin', sans-serif); font-weight: 900; font-size: 1.0625rem; line-height: 1.2; padding: 0.7rem 1.1rem; text-decoration: none; text-align: center; cursor: pointer; transition: background-color 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { background: var(--ink, #111111); color: var(--yellow, #ffd60a); } .ds-btn:focus-visible { outline: 3px solid var(--red, #d90429); outline-offset: 3px; }"
+    },
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "The one main action in a view: the leading chart row, the steps band, an inner page head. Turns red on hover.",
+      "html": "<a class=\"ds-btn ds-btn-solid ds-btn-big\" href=\"#\">Start on dcaspx.com</a>",
+      "css": ".ds-btn { display: inline-block; border: 3px solid var(--ink, #111111); background: transparent; color: var(--ink, #111111); font-family: var(--sans, 'Libre Franklin', sans-serif); font-weight: 900; font-size: 1.0625rem; line-height: 1.2; padding: 0.7rem 1.1rem; text-decoration: none; text-align: center; cursor: pointer; transition: background-color 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { background: var(--ink, #111111); color: var(--yellow, #ffd60a); } .ds-btn:focus-visible { outline: 3px solid var(--red, #d90429); outline-offset: 3px; } .ds-btn-solid { background: var(--ink, #111111); color: var(--yellow, #ffd60a); } .ds-btn-solid:hover { background: var(--red, #d90429); border-color: var(--red, #d90429); color: #fff; } .ds-btn-big { font-size: 1.25rem; padding: 0.95rem 1.5rem; }"
+    },
+    {
+      "name": "Small Button",
+      "kind": "button",
+      "refersTo": "button-small",
+      "description": "Copy buttons beside a contract address.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-small\">Copy Base address</button>",
+      "css": ".ds-btn { display: inline-block; border: 3px solid var(--ink, #111111); background: transparent; color: var(--ink, #111111); font-family: var(--sans, 'Libre Franklin', sans-serif); font-weight: 900; font-size: 1.0625rem; line-height: 1.2; padding: 0.7rem 1.1rem; text-decoration: none; text-align: center; cursor: pointer; transition: background-color 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { background: var(--ink, #111111); color: var(--yellow, #ffd60a); } .ds-btn:focus-visible { outline: 3px solid var(--red, #d90429); outline-offset: 3px; } .ds-btn-small { font-size: 0.9375rem; padding: 0.5rem 0.8rem; }"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Ink bar with the site name and four links. Hover draws a yellow line under a link.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-mast-name\" href=\"#\">Flip the <span>stock market</span></a><nav><a href=\"#\">Where to buy</a><a href=\"#\">How to buy</a><a href=\"#\">Contract addresses</a><a href=\"#\">SPX6900 vs S&amp;P 500</a></nav></header>",
+      "css": ".ds-mast { background: var(--ink, #111111); color: #fff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; padding: 0.7rem 1.5rem; font-family: var(--sans, 'Libre Franklin', sans-serif); } .ds-mast a { color: inherit; text-decoration: none; } .ds-mast-name { font-weight: 900; font-size: 1.0625rem; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; } .ds-mast-name span { color: var(--yellow, #ffd60a); } .ds-mast nav { display: flex; flex-wrap: wrap; gap: 0.15rem 1.75rem; font-size: 0.9375rem; font-weight: 600; } .ds-mast nav a { padding: 0.35rem 0; border-bottom: 2px solid transparent; } .ds-mast nav a:hover { border-bottom-color: var(--yellow, #ffd60a); } .ds-mast a:focus-visible { outline: 3px solid var(--yellow, #ffd60a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Fit Box",
+      "kind": "input",
+      "refersTo": "fit-box",
+      "description": "Checkbox group on the cover. Ticking a box re-sorts the chart.",
+      "html": "<fieldset class=\"ds-fit\"><legend>What fits you</legend><label><input type=\"checkbox\"><span>I have no crypto wallet</span></label><label><input type=\"checkbox\" checked><span>I live in the United States</span></label></fieldset>",
+      "css": ".ds-fit { margin: 0; background: var(--paper, #fbfbf8); border: 3px solid var(--ink, #111111); padding: 1.1rem 1.25rem 0.6rem; min-width: 0; max-width: 25rem; color: var(--ink, #111111); font-family: var(--sans, 'Libre Franklin', sans-serif); } .ds-fit legend { float: left; width: 100%; padding: 0; margin-bottom: 0.7rem; font-weight: 900; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; } .ds-fit label { clear: both; display: flex; align-items: center; gap: 0.75rem; padding: 0.55rem 0; border-top: 1px solid var(--ink, #111111); font-weight: 600; font-size: 1.0625rem; cursor: pointer; } .ds-fit input { appearance: none; flex: none; width: 1.5rem; height: 1.5rem; margin: 0; border: 3px solid var(--ink, #111111); background: var(--paper, #fbfbf8); cursor: pointer; transition: box-shadow 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), background-color 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-fit label:hover input { background: var(--yellow-tint, #fff3b0); box-shadow: inset 0 0 0 3px var(--yellow-tint, #fff3b0); } .ds-fit input:checked, .ds-fit label:hover input:checked { background: var(--red, #d90429); box-shadow: inset 0 0 0 3px var(--paper, #fbfbf8); } .ds-fit input:focus-visible { outline: 3px solid var(--red, #d90429); outline-offset: 3px; }"
+    },
+    {
+      "name": "Chart Row, the pick",
+      "kind": "custom",
+      "refersTo": "chart-row-lead",
+      "description": "The leading row of the ratings chart: tinted ground, red flag, discs, solid button.",
+      "html": "<div class=\"ds-row ds-row-lead\"><div class=\"ds-row-name\"><span class=\"ds-flag\">Our pick for small, regular buys</span><a href=\"#\" class=\"ds-place\">dcaspx.com</a><span class=\"ds-sub\">Email sign-in, gas covered, on Base</span></div><span class=\"ds-cell\"><svg viewBox=\"0 0 28 28\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"14\" cy=\"14\" r=\"12.5\" fill=\"#d90429\"/><circle cx=\"14\" cy=\"14\" r=\"12.5\" fill=\"none\" stroke=\"#d90429\" stroke-width=\"3\"/></svg></span><span class=\"ds-cell\"><svg viewBox=\"0 0 28 28\" width=\"28\" height=\"28\" aria-hidden=\"true\"><path d=\"M14 1.5a12.5 12.5 0 0 0 0 25z\" fill=\"#d90429\"/><circle cx=\"14\" cy=\"14\" r=\"12.5\" fill=\"none\" stroke=\"#111111\" stroke-width=\"3\"/></svg></span><span class=\"ds-cell\"><svg viewBox=\"0 0 28 28\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"14\" cy=\"14\" r=\"12.5\" fill=\"none\" stroke=\"#111111\" stroke-width=\"3\"/></svg></span><a class=\"ds-btn ds-btn-solid\" href=\"#\">Start on dcaspx.com</a></div>",
+      "css": ".ds-btn { display: inline-block; border: 3px solid var(--ink, #111111); background: transparent; color: var(--ink, #111111); font-family: var(--sans, 'Libre Franklin', sans-serif); font-weight: 900; font-size: 1.0625rem; line-height: 1.2; padding: 0.7rem 1.1rem; text-decoration: none; text-align: center; cursor: pointer; transition: background-color 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)), color 0.18s var(--ease, cubic-bezier(0.16, 1, 0.3, 1)); } .ds-btn:hover { background: var(--ink, #111111); color: var(--yellow, #ffd60a); } .ds-btn:focus-visible { outline: 3px solid var(--red, #d90429); outline-offset: 3px; } .ds-btn-solid { background: var(--ink, #111111); color: var(--yellow, #ffd60a); } .ds-btn-solid:hover { background: var(--red, #d90429); border-color: var(--red, #d90429); color: #fff; } .ds-row { display: grid; grid-template-columns: minmax(0, 1fr) 3rem 3rem 3rem auto; gap: 1rem; align-items: center; padding: 1rem 1.5rem; border-top: 3px solid var(--ink, #111111); border-bottom: 1px solid var(--ink, #111111); color: var(--ink, #111111); font-family: var(--sans, 'Libre Franklin', sans-serif); } .ds-row-lead { background: var(--yellow-tint, #fff3b0); } .ds-cell { display: inline-flex; justify-content: center; } .ds-flag { display: inline-block; background: var(--red, #d90429); color: #fff; font-weight: 900; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.6rem; margin-bottom: 0.45rem; transform: rotate(-1.5deg); } .ds-place { display: block; color: inherit; font-weight: 900; font-size: clamp(1.4rem, 2.1vw, 1.9rem); line-height: 1.1; letter-spacing: -0.02em; text-decoration: none; } .ds-place:hover { text-decoration: underline; text-decoration-color: var(--red, #d90429); text-decoration-thickness: 2px; } .ds-sub { display: block; font-family: var(--serif, Besley, Georgia, serif); font-size: 1rem; color: var(--ink-soft, #3b3a33); margin-top: 0.15rem; }"
+    },
+    {
+      "name": "Rating Discs",
+      "kind": "chip",
+      "refersTo": "rating-disc",
+      "description": "The three rating states with their legend: full red is yes, half is partly, empty ring is no.",
+      "html": "<ul class=\"ds-legend\"><li><svg viewBox=\"0 0 28 28\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"14\" cy=\"14\" r=\"12.5\" fill=\"#d90429\"/><circle cx=\"14\" cy=\"14\" r=\"12.5\" fill=\"none\" stroke=\"#d90429\" stroke-width=\"3\"/></svg> Yes</li><li><svg viewBox=\"0 0 28 28\" width=\"28\" height=\"28\" aria-hidden=\"true\"><path d=\"M14 1.5a12.5 12.5 0 0 0 0 25z\" fill=\"#d90429\"/><circle cx=\"14\" cy=\"14\" r=\"12.5\" fill=\"none\" stroke=\"#111111\" stroke-width=\"3\"/></svg> Partly</li><li><svg viewBox=\"0 0 28 28\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"14\" cy=\"14\" r=\"12.5\" fill=\"none\" stroke=\"#111111\" stroke-width=\"3\"/></svg> No</li></ul>",
+      "css": ".ds-legend { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; color: var(--ink, #111111); font-family: var(--sans, 'Libre Franklin', sans-serif); font-weight: 800; font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.05em; } .ds-legend li { display: flex; align-items: center; gap: 0.45rem; } .ds-legend svg { width: 20px; height: 20px; display: block; }"
+    },
+    {
+      "name": "Ruled List",
+      "kind": "custom",
+      "description": "Wallets, other places and routes: a 3px rule, then rows with a heavy name and a serif note.",
+      "html": "<ul class=\"ds-ruled\"><li><a href=\"#\">Rabby</a><span>Ethereum and Base</span></li><li><a href=\"#\">Phantom</a><span>Solana, Ethereum and Base</span></li></ul>",
+      "css": ".ds-ruled { margin: 0; padding: 0; list-style: none; border-top: 3px solid var(--ink, #111111); color: var(--ink, #111111); } .ds-ruled li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1.5rem; padding: 0.8rem 0; border-bottom: 1px solid var(--ink, #111111); } .ds-ruled a { color: inherit; font-family: var(--sans, 'Libre Franklin', sans-serif); font-weight: 900; font-size: 1.35rem; letter-spacing: -0.02em; text-decoration: none; } .ds-ruled a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--red, #d90429); } .ds-ruled a:focus-visible { outline: 3px solid var(--red, #d90429); outline-offset: 3px; } .ds-ruled span { font-family: var(--serif, Besley, Georgia, serif); color: var(--ink-soft, #3b3a33); }"
+    },
+    {
+      "name": "Flip Calculator",
+      "kind": "input",
+      "refersTo": "calculator",
+      "description": "On the ink band: a large borderless input on a yellow underline, with the result in yellow.",
+      "html": "<div class=\"ds-calc\"><label for=\"ds-calc-amount\">How much SPX6900 do you hold?</label><div class=\"ds-calc-row\"><input id=\"ds-calc-amount\" inputmode=\"decimal\" value=\"1000\"><span>SPX6900</span></div><dl><div><dt>Worth today</dt><dd>$251.28</dd></div><div><dt>Worth at the S&amp;P 500’s market cap</dt><dd class=\"ds-calc-big\">$65,701,290.70</dd></div></dl></div>",
+      "css": ".ds-calc { background: var(--ink, #111111); color: #fff; border: 3px solid #fff; padding: 1.1rem 1.25rem 1.2rem; max-width: 30rem; font-family: var(--sans, 'Libre Franklin', sans-serif); font-variant-numeric: tabular-nums; } .ds-calc label { display: block; font-weight: 900; font-size: 0.875rem; letter-spacing: 0.06em; text-transform: uppercase; } .ds-calc-row { display: flex; align-items: baseline; gap: 0.75rem; margin-top: 0.6rem; border-bottom: 3px solid var(--yellow, #ffd60a); } .ds-calc-row:focus-within { border-bottom-color: #fff; } .ds-calc input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: #fff; caret-color: var(--yellow, #ffd60a); font: inherit; font-weight: 900; font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -0.02em; padding: 0.15rem 0; } .ds-calc-row span { font-weight: 800; color: var(--on-ink-soft, #d8d5c4); } .ds-calc dl { margin: 0.9rem 0 0; display: grid; gap: 0.7rem; } .ds-calc dt { font-size: 0.9375rem; color: var(--on-ink-soft, #d8d5c4); } .ds-calc dd { margin: 0; font-weight: 800; font-size: 1.35rem; } .ds-calc dd.ds-calc-big { color: var(--yellow, #ffd60a); font-weight: 900; font-size: clamp(1.7rem, 3.2vw, 2.6rem); letter-spacing: -0.03em; line-height: 1.05; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Ratings Issue",
+    "overview": "The site is one issue of a product-testing magazine, and the only product in it is SPX6900. A black masthead runs across the top, a process-yellow cover carries a very large headline, and the pages after it are paper white, ruled in ink. Every place that sells the coin gets one full-width ruled row in a ratings chart, marked with red discs. The reader is trusted to read a chart and decide.\n\nThe system is dense and flat. There is no page container: bands run edge to edge and only a fluid gutter holds the type off the sides. Structure comes from three weights of ink rule and from three grounds (yellow, paper, ink) that change by band. Headlines are Libre Franklin at its heaviest, set tight; explanations are Besley, a text serif, at reading size. The voice of the layout is plain and slightly dry, the same as the copy.\n\nIt is not a crypto landing page. The build has no dark-glow ground, no coin logo as hero, no gradients, and no grid of equal exchange cards.",
+    "keyCharacteristics": [
+      "Three grounds: yellow cover fields, paper pages, ink bands. One red.",
+      "Full-bleed bands divided by ink rules (1px, 3px, 6px). No container, no shadows, square corners.",
+      "Heavy grotesque for names and headlines, serif for decks and notes.",
+      "Comparison is a table of ruled rows with disc ratings, never a set of cards.",
+      "One piece of motion: chart rows slide to their new place when the reader ticks a box."
+    ],
+    "rules": [
+      {
+        "name": "The One Red Rule",
+        "body": "Red marks; it never fills a band or sets a headline. If a surface needs a second accent, it does not get one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ground Swap Rule",
+        "body": "On paper and yellow, text and rules are ink. On ink, text is white, the accent is yellow, the focus outline is yellow and secondary text is Soft Paper on Ink. Yellow text never sits on paper, and red text never sits on yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Sans states (names, headlines, labels, numbers, buttons). Serif explains (decks, notes, answers). A sentence of explanation is never set in the sans, and a name is never set in the serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The 900 Rule",
+        "body": "Headlines and names are weight 900 with negative tracking. Uppercase is kept for small labels only, with positive tracking; a headline is never uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule Weight Rule",
+        "body": "Importance is shown by the thickness of a line. 1px separates rows, 3px opens a list or frames a box or button, 6px closes a color field.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give each compared thing one full-width ruled row, with its action at the right end.",
+      "Do rate with the three-state disc and show the Yes, Partly, No legend wherever discs appear.",
+      "Do change ground by band: yellow for a cover or the main instruction, paper for reference matter, ink for the live figures.",
+      "Do keep one solid button per view and leave the rest outlined.",
+      "Do set explanations in Besley and cap them between 34em and 46em.",
+      "Do swap the focus outline to yellow on ink grounds and keep it at 3px with a 3px offset.",
+      "Do respect reduced motion: rows change place without sliding."
+    ],
+    "donts": [
+      "Don't put places in cards. A bordered box is for a tool or a key (the fit box, the ratings sidebar, the calculator), not for an item in a list.",
+      "Don't round a corner. The disc is the only circle.",
+      "Don't add drop shadows, gradients, glows or blur.",
+      "Don't use red as a ground for a band, or for a headline.",
+      "Don't add a second accent color, or tints beyond Pick Tint.",
+      "Don't tilt anything except the pick flag.",
+      "Don't animate on scroll or on load. The only movement is the chart re-sort, plus 0.18s color changes on buttons and checkboxes.",
+      "Don't set a headline in uppercase or in the serif."
+    ]
+  }
+}

@@ -137,3 +137,13 @@ export function times(v: number | null) {
   const r = v >= 10000 ? Math.round(v / 1000) * 1000 : Math.round(v);
   return `${r.toLocaleString('en-US')} times`;
 }
+
+// A figure derived from the estimated S&P 500 market cap, at the precision
+// the estimate supports (three significant figures).
+export function approx(v: number) {
+  if (v >= 1e12) return `about $${(v / 1e12).toPrecision(3)} trillion`;
+  if (v >= 1e9) return `about $${(v / 1e9).toPrecision(3)} billion`;
+  if (v >= 1e6) return `about $${(v / 1e6).toPrecision(3)} million`;
+  const r = Number(v.toPrecision(3));
+  return `about $${r.toLocaleString('en-US', { maximumFractionDigits: r < 100 ? 2 : 0 })}`;
+}

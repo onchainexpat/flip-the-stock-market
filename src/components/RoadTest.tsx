@@ -1,4 +1,4 @@
-import { type Market, cap, pct, times, usd } from '../lib/market';
+import { type Market, approx, cap, pct, times, usd } from '../lib/market';
 import { FlipCalc } from './FlipCalc';
 
 // SPX6900 against the S&P 500, set like a magazine's side-by-side spec table.
@@ -63,8 +63,8 @@ export function RoadTest({ m, calc = true }: { m: Market; calc?: boolean }) {
         )}
         {m.priceAtFlip !== null && (
           <p className="verdict-note">
-            At the S&amp;P 500’s market cap, one SPX6900 would be about{' '}
-            {usd(m.priceAtFlip)}. This is arithmetic, not a forecast.
+            At the S&amp;P 500’s market cap, one SPX6900 would be{' '}
+            {approx(m.priceAtFlip)}. This is arithmetic, not a forecast.
           </p>
         )}
         {calc && m.spxPrice !== null && m.priceAtFlip !== null && (

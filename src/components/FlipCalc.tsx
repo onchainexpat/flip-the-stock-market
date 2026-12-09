@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { approx } from '../lib/market';
 
 const money = (v: number) =>
   `$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -33,9 +34,9 @@ export function FlipCalc({
           <dd>{ok ? money(n * price) : 'Enter a number'}</dd>
         </div>
         <div>
-          <dt>Worth at the S&amp;P 500’s market cap</dt>
+          <dt>At the S&amp;P 500’s market cap (arithmetic, not a forecast)</dt>
           <dd className="calc-big">
-            {ok ? money(n * priceAtFlip) : 'Enter a number'}
+            {ok ? (n > 0 ? approx(n * priceAtFlip) : '$0') : 'Enter a number'}
           </dd>
         </div>
       </dl>

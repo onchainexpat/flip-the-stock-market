@@ -101,7 +101,7 @@ export default function ContractAddress() {
         <aside className="ratings">
           <h2>Not using a wallet?</h2>
           <p>
-            Three of the eight places to buy need no address at all.{' '}
+            Five of the eight places to buy need no address at all.{' '}
             <Link href="/#chart">See the chart of where to buy SPX6900.</Link>
           </p>
         </aside>
