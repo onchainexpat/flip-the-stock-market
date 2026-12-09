@@ -1,17 +1,21 @@
-/* stylelint-disable custom-property-pattern */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Flip the stock market: a buyer's guide. Yellow cover, ink rules, paper
+   pages, one red for ratings. */
 
 :root {
-  /* Palette */
-  --palette-bg-black: #131827;
-  --palette-bg-white: #ffffff;
-
-  /* Indicates that the element can be rendered using 
-   * the operating system dark color scheme. 
-   * https://developer.mozilla.org/en-US/docs/Web/CSS/color-scheme */
-  color-scheme: light;
+  --yellow: #ffd60a;
+  --yellow-tint: #fff3b0;
+  --ink: #111111;
+  --ink-soft: #3b3a33;
+  --paper: #fbfbf8;
+  --red: #d90429;
+  --on-ink-soft: #d8d5c4;
+  --gutter: clamp(1rem, 3.4vw, 3rem);
+  --rule: 1px solid var(--ink);
+  --rule-heavy: 3px solid var(--ink);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --sans: var(--font-sans), "Libre Franklin", "Franklin Gothic Medium",
+    sans-serif;
+  --serif: var(--font-serif), Besley, Georgia, serif;
 }
 
 *,
@@ -21,322 +25,1164 @@
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  background-color: var(--palette-bg-black);
-  overflow-x: hidden;
-}
-
-html .font-robotoMono {
-  font-family: var(--font-roboto-mono);
-}
-
-html .font-inter {
-  font-family: var(--font-inter);
+  scroll-padding-top: 1rem;
+  scrollbar-color: var(--ink) var(--paper);
 }
 
 body {
-  min-height: 100vh;
   margin: 0;
-  background-color: var(--palette-bg-black);
-  color: var(--palette-bg-white);
-  font-family: Inter, sans-serif;
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-color: var(--red);
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+code {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 10;
+  background: var(--yellow);
+  color: var(--ink);
+  padding: 0.6rem 1rem;
+  font-weight: 800;
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+/* Masthead */
+
+.mast {
+  background: var(--ink);
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding: 0.7rem var(--gutter);
+}
+
+.mast-name {
+  font-weight: 900;
+  font-size: 1.0625rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mast-name span {
+  color: var(--yellow);
+}
+
+.mast nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.mast nav a {
+  text-decoration: none;
+  padding: 0.35rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.mast nav a:hover {
+  border-bottom-color: var(--yellow);
+}
+
+.mast :focus-visible {
+  outline-color: var(--yellow);
+}
+
+/* Cover */
+
+.cover {
+  background: var(--yellow);
+  border-bottom: 6px solid var(--ink);
+  padding: clamp(1.5rem, 3.2vw, 2.75rem) var(--gutter)
+    clamp(1.5rem, 2.6vw, 2.25rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 25rem);
+  gap: clamp(1.5rem, 3.4vw, 3rem);
+  align-items: end;
+}
+
+h1 {
+  font-weight: 900;
+  font-size: clamp(3.1rem, 10.2vw, 9.25rem);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.deck {
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  line-height: 1.32;
+  max-width: 34em;
+  margin-top: clamp(1rem, 1.6vw, 1.4rem);
+}
+
+.fit {
+  margin: 0;
+  background: var(--paper);
+  border: var(--rule-heavy);
+  padding: 1.1rem 1.25rem 0.6rem;
+  min-width: 0;
+}
+
+.fit legend {
+  float: left;
   width: 100%;
+  padding: 0;
+  margin-bottom: 0.7rem;
+  font-weight: 900;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-a {
-  text-decoration: underline;
+.fit label {
+  clear: both;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-top: var(--rule);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  cursor: pointer;
 }
 
-svg {
+.fit input {
+  appearance: none;
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border: var(--rule-heavy);
+  background: var(--paper);
+  cursor: pointer;
+  transition: box-shadow 0.18s var(--ease), background-color 0.18s var(--ease);
+}
+
+.fit input:checked {
+  background: var(--red);
+  box-shadow: inset 0 0 0 3px var(--paper);
+}
+
+.fit label:hover input {
+  box-shadow: inset 0 0 0 3px var(--yellow-tint);
+  background: var(--yellow-tint);
+}
+
+.fit label:hover input:checked {
+  background: var(--red);
+  box-shadow: inset 0 0 0 3px var(--paper);
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-block;
+  border: var(--rule-heavy);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 900;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  padding: 0.7rem 1.1rem;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.btn-solid {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
+.btn-solid:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+.btn-big {
+  font-size: 1.25rem;
+  padding: 0.95rem 1.5rem;
+}
+
+.btn-small {
+  font-size: 0.9375rem;
+  padding: 0.5rem 0.8rem;
+}
+
+/* Ratings chart */
+
+.chart {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.chart thead th {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.25;
+  vertical-align: bottom;
+  padding: 0.9rem 0.4rem 0.6rem;
+  border-bottom: var(--rule-heavy);
+  width: 7.2%;
+}
+
+.chart thead td {
+  border-bottom: var(--rule-heavy);
+}
+
+.chart thead th:first-child {
+  text-align: left;
+  padding-left: var(--gutter);
+  width: auto;
+}
+
+.chart tbody th[scope="row"] {
+  text-align: left;
+  font-weight: 400;
+  padding: 1rem 0.5rem 1rem var(--gutter);
+}
+
+.chart tbody td {
+  text-align: center;
+  padding: 1rem 0.4rem;
+}
+
+.chart tbody tr {
+  border-bottom: var(--rule);
+}
+
+.chart .go-cell {
+  text-align: right;
+  padding-right: var(--gutter);
+  white-space: nowrap;
+  width: 1%;
+}
+
+.place-name {
   display: block;
-  overflow: visible;
-  vertical-align: middle;
-}
-
-ul {
-  padding-inline-start: 0;
-}
-
-/* stylelint-disable-next-line */
-#__next {
-  position: relative;
-  z-index: 0;
-}
-
-.ockConnectWallet_Container span {
-  color: #030712;
-}
-
-/* i believe this is necessary because 
-of a div added by rainbowkit provider */
-body > div {
-  min-height: 100vh;
-  max-width: 100vw;
-  box-sizing: border-box;
-}
-
-a {
+  font-weight: 900;
+  font-size: clamp(1.4rem, 2.1vw, 1.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-decoration: none;
 }
 
-.templateSection > div {
-  max-width: 100%;
+.place-name:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
 }
 
-/* Center content on desktop */
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  body > div {
-    width: 100%;
-    max-width: 1400px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
+.place-sub {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-top: 0.15rem;
 }
 
-.gif-container {
+.chart tr.lead {
+  background: var(--yellow-tint);
+}
+
+.flag {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  margin-bottom: 0.45rem;
+  transform: rotate(-1.5deg);
+}
+
+.chart .rest-head th {
+  text-align: left;
+  padding: 1.6rem var(--gutter) 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: var(--rule-heavy);
+}
+
+.chart tr.out .place-name,
+.chart tr.out .disc {
+  opacity: 0.45;
+}
+
+.chart tr.out .place-sub {
+  color: var(--red);
+  font-weight: 500;
+}
+
+.chart tr.none td {
+  text-align: left;
+  padding: 1.5rem var(--gutter);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+}
+
+.disc {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.disc svg {
+  display: block;
+}
+
+.disc-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.disc[data-level="2"] .disc-ring {
+  stroke: var(--red);
+}
+
+.disc-fill {
+  fill: var(--red);
+}
+
+/* Bands */
+
+.band {
+  padding: clamp(2.75rem, 6vw, 5rem) var(--gutter) clamp(2rem, 4vw, 3.25rem);
+  border-bottom: var(--rule);
+}
+
+.band h2 {
+  font-weight: 900;
+  font-size: clamp(1.9rem, 4.4vw, 3.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  max-width: 18em;
+}
+
+.band-deck {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.35;
+  max-width: 36em;
+  margin-top: 0.9rem;
+}
+
+.chart-notes {
+  padding-top: 1.25rem;
+  padding-bottom: 1.5rem;
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
   align-items: center;
-  width: 100%; /* Adjust as needed */
-  height: 100%; /* Adjust as needed */
+  border-bottom: var(--rule-heavy);
 }
 
-.rounded-gif {
-  border-radius: 15px; /* Adjust the value to control the roundness */
-  max-width: 100%;
-  height: auto;
+.legend {
+  display: flex;
+  gap: 1.25rem;
+  font-weight: 800;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-.word-rotation {
-  display: inline-block;
-  animation: rotate-words 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  transform-style: preserve-3d;
-  perspective: 300px;
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
 }
 
-@keyframes rotate-words {
-  0%, 30% {
-    transform: rotateX(0deg);
-    opacity: 1;
-  }
-  33% {
-    transform: rotateX(-90deg);
-    opacity: 0;
-  }
-  36%, 63% {
-    transform: rotateX(0deg);
-    opacity: 1;
-  }
-  66% {
-    transform: rotateX(-90deg);
-    opacity: 0;
-  }
-  69%, 96% {
-    transform: rotateX(0deg);
-    opacity: 1;
-  }
-  99% {
-    transform: rotateX(-90deg);
-    opacity: 0;
-  }
+.legend svg {
+  width: 20px;
+  height: 20px;
 }
 
-.word-rotation::before {
-  content: "SAFEST";
-  animation: word-change 6s infinite;
-  color: #FFD700; /* Classic gold color */
-  /* Alternative gold colors you could try:
-  color: #DAA520; // Goldenrod
-  color: #FDB347; // Warmer gold
-  color: #C5B358; // Antique gold
-  */
+.chart-notes p {
+  flex: 1 1 28rem;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink-soft);
+  max-width: 46em;
 }
 
-@keyframes word-change {
-  0%, 30% {
-    content: "SAFEST";
-  }
-  36%, 63% {
-    content: "FASTEST";
-  }
-  69%, 96% {
-    content: "EASIEST";
-  }
+/* Steps */
+
+.steps-band {
+  background: var(--yellow);
+  border-bottom: 6px solid var(--ink);
 }
 
-.gold-text {
-  color: #FFD700;
+.steps-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
 }
 
-/* Dark mode scrollbar styling */
-::-webkit-scrollbar {
-  width: 10px;
+.steps {
+  counter-reset: step;
+  border-top: var(--rule-heavy);
 }
 
-::-webkit-scrollbar-track {
-  background: #1B2236;
+.steps > li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: clamp(2.6rem, 5vw, 4.2rem) minmax(0, 1fr);
+  column-gap: 0.75rem;
+  padding: 1rem 0 1.1rem;
+  border-bottom: var(--rule);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #2D3748;
-  border-radius: 5px;
+.steps > li::before {
+  content: counter(step);
+  grid-row: 1 / span 2;
+  font-weight: 900;
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #4A5568;
+.steps h3 {
+  font-weight: 900;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
 }
 
-/* Firefox */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #2D3748 #1B2236;
+.steps p {
+  grid-column: 2;
+  font-family: var(--serif);
+  max-width: 38em;
+  margin-top: 0.2rem;
 }
 
-/* Simple flip animation for the word "flip" */
-@keyframes flip-x {
-  0% {
-    transform: rotateX(0deg);
-  }
-  100% {
-    transform: rotateX(360deg);
-  }
+.steps-side p {
+  font-family: var(--serif);
+  margin-top: 1rem;
 }
 
-.flip-word {
-  display: inline-block;
-  transform-style: preserve-3d;
-  animation: flip-x 2s ease-in-out infinite;
-  /* Apply gradient to flip word */
-  background: linear-gradient(
-    90deg,
-    #FFD700 0%,
-    #FFA500 50%,
-    #FFD700 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.steps-side .btn {
+  display: block;
 }
 
-.header-text {
-  background: linear-gradient(
-    90deg,
-    #FFD700 0%,
-    #FFA500 50%,
-    #FFD700 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  /* Ensure the gradient is inherited by children */
-  background-attachment: fixed;
+/* Ink band: the road test */
+
+.ink {
+  background: var(--ink);
+  color: #fff;
+  border-bottom: 0;
 }
 
-/* Add this at the end of the file */
-[data-rk] {
-  --rk-radii-modal: 12px;
-  --rk-modal-margin: 0;
+.ink h2 {
+  color: var(--yellow);
 }
 
-[data-rk] .rainbow-kit_dialog {
-  position: fixed !important;
-  top: 50vh !important;
-  left: 50vw !important;
-  transform: translate(-50%, -50%) !important;
-  margin: 0 !important;
-  transform-origin: center !important;
+.ink .band-deck {
+  color: var(--on-ink-soft);
 }
 
-[data-rk] [data-rk-modal-container] {
-  align-items: center !important;
-  justify-content: center !important;
-  min-height: 100vh !important;
-  padding: 0 !important;
-  width: 100vw !important;
-  position: fixed !important;
-  left: 0 !important;
+.ink ::selection {
+  background: var(--yellow);
+  color: var(--ink);
 }
 
-[data-rk] [data-rk-modal-content] {
-  margin: 0 auto !important;
+.ink :focus-visible {
+  outline-color: var(--yellow);
 }
 
-/* Hide network switch button */
-[data-rk] [data-rk-chain-menu-trigger],
-[data-rk] [data-rk-chain-menu],
-[data-rk] [data-rk-chain-menu-container] {
-  display: none !important;
+.roadtest {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4.5vw, 4.5rem);
+  margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  align-items: start;
 }
 
-/* Hide any chain-specific UI elements */
-[data-rk] [data-rk-chain-selector],
-[data-rk] .ockConnectWallet_ChainSelector {
-  display: none !important;
+.specs {
+  width: 100%;
+  border-collapse: collapse;
 }
 
-/* Change "Balance" to "Bal" in the Swap component using multiple approaches */
+.specs thead th {
+  text-align: right;
+  font-weight: 900;
+  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  letter-spacing: -0.01em;
+  padding: 0 0 0.6rem 1rem;
+  border-bottom: 3px solid #fff;
+}
 
-/* Target approach for onchainkit */
-[class*="swap-token-balance"] span:first-child {
+.specs tbody th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--on-ink-soft);
+  padding: 0.85rem 0;
+}
+
+.specs tbody td {
+  text-align: right;
+  font-weight: 800;
+  font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+  padding: 0.85rem 0 0.85rem 1rem;
+}
+
+.specs tbody tr {
+  border-bottom: 1px solid #55534a;
+}
+
+.specs td:nth-child(2) {
+  color: var(--yellow);
+}
+
+.verdict-line {
+  font-weight: 900;
+  font-size: clamp(1.5rem, 2.9vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.verdict-line strong {
+  color: var(--yellow);
+  font-weight: 900;
+}
+
+.verdict-note {
+  font-family: var(--serif);
+  color: var(--on-ink-soft);
+  margin-top: 0.9rem;
+  max-width: 34em;
+}
+
+.calc {
+  margin-top: 1.75rem;
+  border: 3px solid #fff;
+  padding: 1.1rem 1.25rem 1.2rem;
+}
+
+.calc label {
+  display: block;
+  font-weight: 900;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.calc-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+  border-bottom: 3px solid var(--yellow);
+}
+
+.calc input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  caret-color: var(--yellow);
+  font: inherit;
+  font-weight: 900;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  letter-spacing: -0.02em;
+  padding: 0.15rem 0;
+}
+
+.calc input:focus-visible {
+  outline: 0;
+}
+
+.calc-row:focus-within {
+  border-bottom-color: #fff;
+}
+
+.calc-unit {
+  font-weight: 800;
+  color: var(--on-ink-soft);
+}
+
+.calc dl {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.calc dt {
+  font-size: 0.9375rem;
+  color: var(--on-ink-soft);
+}
+
+.calc dd {
+  font-weight: 800;
+  font-size: 1.35rem;
+  overflow-wrap: anywhere;
+}
+
+.calc dd.calc-big {
+  color: var(--yellow);
+  font-weight: 900;
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+/* Contracts, wallets, FAQ */
+
+.contracts {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: var(--rule-heavy);
+}
+
+.contracts li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: var(--rule);
+}
+
+.contracts h3 {
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  grid-row: span 2;
+  align-self: start;
+}
+
+.contracts code {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.contracts p {
+  grid-column: 2;
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+
+.contracts .btn {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+}
+
+.wallets,
+.others ul,
+.route-places {
+  margin-top: 1.5rem;
+  border-top: var(--rule-heavy);
+}
+
+.wallets li,
+.others li,
+.route-places li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1.5rem;
+  padding: 0.8rem 0;
+  border-bottom: var(--rule);
+}
+
+.wallets a,
+.others li a,
+.route-places a {
+  font-weight: 900;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.wallets a:hover,
+.others li a:hover,
+.route-places a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+}
+
+.wallets span,
+.others li span,
+.route-places span {
+  font-family: var(--serif);
+  color: var(--ink-soft);
+}
+
+.faq {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  columns: 2 26rem;
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  border-top: var(--rule-heavy);
+}
+
+.faq > div {
+  break-inside: avoid;
+  padding: 1.1rem 0 1.2rem;
+  border-bottom: var(--rule);
+}
+
+.faq dt {
+  font-weight: 900;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.faq dd {
+  font-family: var(--serif);
+  margin-top: 0.45rem;
+  max-width: 40em;
+}
+
+.faq-single {
+  columns: auto;
+}
+
+/* Inner pages */
+
+.page-head {
+  background: var(--yellow);
+  border-bottom: 6px solid var(--ink);
+  padding: clamp(1.5rem, 3.2vw, 2.75rem) var(--gutter)
+    clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.page-head h1 {
+  font-size: clamp(2.6rem, 7.4vw, 6.5rem);
+  max-width: 13em;
+}
+
+.page-head .btn {
+  margin-top: 1.5rem;
+}
+
+.crumb {
+  font-weight: 800;
+  font-size: 0.9375rem;
+  margin-bottom: 1rem;
+}
+
+.prose-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 23rem);
+  gap: clamp(2rem, 5vw, 5rem);
+  padding: clamp(1rem, 2.5vw, 2rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+  align-items: start;
+}
+
+.prose {
+  max-width: 46rem;
+}
+
+.prose h2 {
+  font-weight: 900;
+  font-size: clamp(1.6rem, 2.9vw, 2.3rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-top: 2.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.prose > p,
+.prose > ul > li {
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  max-width: 38em;
+}
+
+.prose > p + p {
+  margin-top: 0.9rem;
+}
+
+.prose > ul {
+  border-top: var(--rule-heavy);
+}
+
+.prose > ul > li {
+  max-width: none;
+  padding: 0.6rem 0;
+  border-bottom: var(--rule);
+}
+
+.prose .steps + p,
+.prose .steps + .route-places {
+  margin-top: 1.25rem;
+}
+
+.prose .contracts li {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.prose .contracts h3 {
+  grid-row: auto;
+  grid-column: 1 / -1;
+}
+
+.prose .contracts p {
+  grid-column: 1;
+}
+
+.prose .contracts .btn {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+}
+
+.prose .faq {
+  margin-top: 0;
+}
+
+.checked {
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.ratings {
+  position: sticky;
+  top: 1.5rem;
+  margin-top: 2.6rem;
+  border: var(--rule-heavy);
+  padding: 1.2rem 1.3rem 1.3rem;
+  background: #fff;
+}
+
+.ratings h2 {
+  font-weight: 900;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.ratings li {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+  padding: 0.65rem 0;
+  border-top: var(--rule);
+}
+
+.ratings li strong {
+  display: block;
+  font-weight: 800;
+}
+
+.ratings li span:not(.disc):not(.sr-only) {
+  display: block;
+  font-family: var(--serif);
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.ratings p {
+  font-family: var(--serif);
+}
+
+.ratings .toc li {
+  display: block;
+  font-weight: 700;
+}
+
+.ratings .toc + p {
+  margin-top: 0.9rem;
+}
+
+.others {
+  padding: 0 var(--gutter) clamp(2.5rem, 5vw, 4rem);
+}
+
+.others h2 {
+  font-weight: 900;
+  font-size: clamp(1.6rem, 2.9vw, 2.3rem);
+  letter-spacing: -0.03em;
+}
+
+.others .btn {
+  margin-top: 1.5rem;
+}
+
+.band-flush {
+  padding-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.band-flush .roadtest {
+  margin-top: 0;
+}
+
+/* Footer */
+
+.foot {
+  background: var(--ink);
+  color: #fff;
+  padding: clamp(2rem, 4vw, 3.25rem) var(--gutter);
+  border-top: 6px solid var(--yellow);
+}
+
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(10rem, 0.6fr);
+  gap: 1.75rem clamp(1.5rem, 4vw, 4rem);
+}
+
+.foot .foot-name {
+  font-family: var(--sans);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--yellow);
+  margin-bottom: 0.5rem;
+}
+
+.foot h2 {
+  font-weight: 900;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.foot p {
+  font-family: var(--serif);
+  font-size: 1rem;
+  color: var(--on-ink-soft);
+  max-width: 34em;
+}
+
+.foot p a {
+  color: #fff;
+}
+
+.foot nav a {
+  display: block;
+  font-weight: 600;
+  padding: 0.2rem 0;
+}
+
+.foot a:hover {
+  text-decoration-color: var(--yellow);
+}
+
+.foot :focus-visible {
+  outline-color: var(--yellow);
+}
+
+.cover-cta {
   display: none;
 }
 
-[class*="swap-token-balance"]::before {
-  content: "Bal: ";
-  margin-right: 4px;
+/* Narrow screens */
+
+@media (max-width: 900px) {
+  .cover,
+  .steps-grid,
+  .roadtest,
+  .prose-grid,
+  .foot-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ratings {
+    position: static;
+    margin-top: 0;
+  }
+
+  .contracts li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contracts h3,
+  .contracts p,
+  .contracts .btn,
+  .prose .contracts p,
+  .prose .contracts .btn {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .contracts .btn {
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
 }
 
-/* Move the Sell/Buy labels down in the swap component */
-.swap-input-container {
-  padding-top: 20px !important;
-  position: relative !important;
+/* The chart turns into one block per place. */
+@media (max-width: 820px) {
+  .cover-cta {
+    display: block;
+    margin-top: 1.1rem;
+  }
+
+  .chart,
+  .chart tbody,
+  .chart tr,
+  .chart th,
+  .chart td {
+    display: block;
+  }
+
+  .chart thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .chart tbody tr:not(.rest-head):not(.none) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.1rem 1rem;
+    padding: 1.1rem var(--gutter) 1.2rem;
+  }
+
+  .chart tbody th[scope="row"] {
+    grid-column: 1 / -1;
+    padding: 0 0 0.6rem;
+  }
+
+  .chart tbody td {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.3rem 0;
+    text-align: left;
+  }
+
+  .chart tbody td[data-label]::after {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    line-height: 1.2;
+  }
+
+  .chart tbody td .disc svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .chart .go-cell {
+    grid-column: 1 / -1;
+    width: auto;
+    padding: 0.8rem 0 0;
+  }
+
+  .chart .go-cell .btn {
+    display: block;
+    width: 100%;
+  }
 }
 
-.swap-input-container label {
-  position: absolute !important;
-  top: 20px !important;
-  left: 0 !important;
-  margin-top: 5px !important;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-.swap-input {
-  margin-top: 15px !important;
-}
-
-/* Alternative approaches */
-.swap-token-balance {
-  visibility: hidden;
-  position: relative;
-}
-
-.swap-token-balance::after {
-  content: attr(data-value);
-  visibility: visible;
-  position: absolute;
-  left: 0;
-  top: 0;
-}
-
-.swap-token-balance > span:first-child::after {
-  content: "Bal: ";
-}
-
-span:has(+ span[title]) {
-  font-size: 0;
-}
-
-span:has(+ span[title])::after {
-  content: "Bal";
-  font-size: 0.875rem;
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
