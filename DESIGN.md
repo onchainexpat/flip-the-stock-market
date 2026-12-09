@@ -28,13 +28,13 @@ typography:
     fontSize: "clamp(1.9rem, 4.4vw, 3.6rem)"
     fontWeight: 900
     lineHeight: 0.98
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.02em"
   section-head:
     fontFamily: "Libre Franklin, Franklin Gothic Medium, sans-serif"
     fontSize: "clamp(1.6rem, 2.9vw, 2.3rem)"
     fontWeight: 900
     lineHeight: 1.05
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.02em"
   title:
     fontFamily: "Libre Franklin, Franklin Gothic Medium, sans-serif"
     fontSize: "clamp(1.4rem, 2.1vw, 1.9rem)"
@@ -83,7 +83,7 @@ typography:
     fontSize: "clamp(1.7rem, 3.2vw, 2.6rem)"
     fontWeight: 900
     lineHeight: 1.05
-    letterSpacing: "-0.03em"
+    letterSpacing: "-0.02em"
     fontFeature: "tnum"
 rounded:
   none: "0px"
@@ -213,8 +213,8 @@ A printed three-color job: process yellow, ink black and paper, with one red use
 
 ### Hierarchy
 - **Display** (900, clamp(3.1rem, 10.2vw, 9.25rem), 0.88, -0.04em): the home cover headline. Inner page heads use a smaller clamp (2.6rem to 6.5rem) and cap at 13em wide.
-- **Headline** (900, clamp(1.9rem, 4.4vw, 3.6rem), 0.98, -0.035em): one per band, at most 18em wide.
-- **Section head** (900, clamp(1.6rem, 2.9vw, 2.3rem), 1.05, -0.03em): headings inside long-form inner pages.
+- **Headline** (900, clamp(1.9rem, 4.4vw, 3.6rem), 0.98, -0.02em): one per band, at most 18em wide.
+- **Section head** (900, clamp(1.6rem, 2.9vw, 2.3rem), 1.05, -0.02em): headings inside long-form inner pages.
 - **Title** (900, clamp(1.4rem, 2.1vw, 1.9rem), 1.1, -0.02em): a place's name in a chart row.
 - **Item title** (900, 1.35rem, -0.015em to -0.02em): step headings, wallet and place names in ruled lists. FAQ questions sit just under it at 1.25rem.
 - **Deck** (Besley 400, clamp(1.15rem, 1.7vw, 1.5rem), 1.32): the sentence under a cover headline, at most 34em. Band decks run a step smaller (to 1.3rem, 36em).
@@ -223,7 +223,7 @@ A printed three-color job: process yellow, ink black and paper, with one red use
 - **UI** (Libre Franklin 600 to 900, 0.9375rem to 1.25rem): nav links (600), checkbox labels (600), buttons (900).
 - **Label** (900, 0.875rem, 0.06em, uppercase): the title of a box or footer column, and the calculator's question.
 - **Column head** (800, 0.75rem, 0.05em, uppercase): chart column heads and the pick flag (900, 0.08em).
-- **Figure** (900, clamp(1.7rem, 3.2vw, 2.6rem), -0.03em): the calculator result and other large numbers. Step numerals use the same weight at clamp(2.2rem, 4.2vw, 3.4rem).
+- **Figure** (900, clamp(1.7rem, 3.2vw, 2.6rem), -0.02em): the calculator result and other large numbers. Step numerals use the same weight at clamp(2.2rem, 4.2vw, 3.4rem).
 
 ### Named Rules
 **The Two Voices Rule.** Sans states (names, headlines, labels, numbers, buttons). Serif explains (decks, notes, answers). A sentence of explanation is never set in the sans, and a name is never set in the serif.
